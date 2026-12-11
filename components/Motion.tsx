@@ -65,58 +65,33 @@ export default function Motion() {
         return;
       }
 
-      /* ───────── Loader ───────── */
+      /* ───────── Loader: the ALTURA wordmark is written out, then travels to the header ───────── */
       const logo = one(".loader__logo")!;
-      const bars = one(".loader__bars")!;
+      const word = one(".logo__word", logo)!;
+      const letters = $(".logo__word span", logo);
+      const subChars = $(".logo__sub span", logo);
       const flight = () => {
         const f = logo.getBoundingClientRect();
         const t = headLogo!.getBoundingClientRect();
         return { x: t.left - f.left, y: t.top - f.top, s: t.width / f.width };
-      };
-      const land = (first: gsap.TweenVars) => [
-        { ...first, filter: "blur(0px)", opacity: 1, duration: 0.82, ease: "power3.out" },
-        { xPercent: 0, yPercent: 0, scaleX: 1, scaleY: 1, duration: 0.14, ease: "sine.inOut" },
-      ];
-      // Each bar leaves the stack and stretches into the line of the logo it becomes
-      const morph = () => {
-        const word = one(".logo__word", logo)!.getBoundingClientRect();
-        const sub = one(".logo__sub", logo)!.getBoundingClientRect();
-        const gap = { left: word.left, top: (word.bottom + sub.top) / 2, width: word.width * 0.4, height: 1 };
-        const pairs: [HTMLElement, { left: number; top: number; width: number; height: number }][] = [
-          [one(".lbar--top", bars)!, word],
-          [one(".lbar-mid", bars)!, gap],
-          [one(".lbar--bot", bars)!, sub],
-        ];
-        const from = pairs.map(([el]) => el.getBoundingClientRect());
-        pairs.forEach(([el, to], i) => {
-          const f = from[i];
-          gsap.set(el, { position: "fixed", left: f.left, top: f.top, width: f.width, height: f.height, margin: 0 });
-          gsap.to(el, { left: to.left, top: to.top, width: to.width, height: to.height, duration: 0.85, ease: "power2.inOut" });
-          gsap.to(el, { opacity: 0, duration: 0.35, delay: 0.55, ease: "power1.out" });
-        });
       };
 
       gsap.set([headLogo, "[data-head]"], { autoAlpha: 0 });
       gsap.set(".hero__media", { scale: 1.2 });
       gsap.set(".hero .mask__in", { yPercent: 110 });
       gsap.set("[data-hero]", { opacity: 0, y: 40, filter: "blur(8px)" });
-      gsap.set(".lbar--l", { xPercent: -1400, scaleX: 1.5, filter: "blur(6px)", opacity: 0.5 });
-      gsap.set(".lbar--r", { xPercent: 1400, scaleX: 1.5, filter: "blur(6px)", opacity: 0.5 });
-      gsap.set(".lbar--top", { yPercent: -4500, scaleY: 1.8, filter: "blur(6px)", opacity: 0.5 });
-      gsap.set(".lbar--bot", { yPercent: 4500, scaleY: 1.8, filter: "blur(6px)", opacity: 0.5 });
-      gsap.set(logo.children, { opacity: 0 });
-      gsap.set([logo, bars], { visibility: "visible" });
+      gsap.set(letters, { yPercent: 115, opacity: 0, filter: "blur(6px)" });
+      gsap.set(subChars, { opacity: 0 });
+      gsap.set(logo, { visibility: "visible" });
 
       gsap
-        .timeline({ delay: 0.2 })
-        .to(".lbar--l", { keyframes: land({ xPercent: 2.5, scaleX: 0.985 }) }, 0)
-        .to(".lbar--r", { keyframes: land({ xPercent: -2.5, scaleX: 0.985 }) }, 0)
-        .to(".lbar--top", { keyframes: land({ yPercent: 3, scaleY: 0.97 }) }, 1.3)
-        .to(".lbar--bot", { keyframes: land({ yPercent: -3, scaleY: 0.97 }) }, 1.3)
-        .addLabel("morph", "+=0.5")
-        .add(morph, "morph")
-        .to(logo.children, { opacity: 1, duration: 0.6, ease: "power1.out", stagger: 0.08 }, "morph+=0.4")
-        .addLabel("fly", "morph+=1.35")
+        .timeline({ delay: 0.25 })
+        // each letter rises into place, left to right, while the spacing settles to the logo's own tracking
+        .to(letters, { yPercent: 0, opacity: 1, filter: "blur(0px)", duration: 1.1, ease: "expo.out", stagger: 0.11 }, 0)
+        .fromTo(word, { letterSpacing: "0.42em" }, { letterSpacing: "0.24em", duration: 1.9, ease: "power3.out" }, 0)
+        // the gold line is then typed out beneath it
+        .to(subChars, { opacity: 1, duration: 0.3, ease: "none", stagger: 0.028 }, 1.15)
+        .addLabel("fly", "+=0.55")
         .to(logo, { x: () => flight().x, y: () => flight().y, scale: () => flight().s, duration: 0.95, ease: "power3.inOut" }, "fly")
         .to(".loader__bg", { opacity: 0, duration: 1.1, ease: "power1.out" }, "fly+=0.22")
         .to(".hero__media", { scale: 1, duration: 2.2, ease: "power3.out" }, "fly+=0.2")

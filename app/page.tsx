@@ -37,20 +37,20 @@ export default function Page() {
     <>
       <Motion />
 
-      {/* Loader: three bars fly in, lock together, become the logo, and the logo travels to the header */}
+      {/* Loader: the ALTURA wordmark is written out letter by letter, then travels to the header */}
       <div className="loader" aria-hidden="true">
         <div className="loader__bg" />
-        <div className="loader__bars">
-          <i className="lbar lbar--top" />
-          <span className="lbar-mid">
-            <i className="lbar lbar--l" />
-            <i className="lbar lbar--r" />
-          </span>
-          <i className="lbar lbar--bot" />
-        </div>
         <div className="loader__logo logo">
-          <span className="logo__word">ALTURA</span>
-          <span className="logo__sub">BY SKYA · THOUGHTFULLY BUILT</span>
+          <span className="logo__word">
+            {"ALTURA".split("").map((c, i) => (
+              <span key={i}>{c}</span>
+            ))}
+          </span>
+          <span className="logo__sub">
+            {"BY SKYA · THOUGHTFULLY BUILT".split("").map((c, i) => (
+              <span key={i}>{c}</span>
+            ))}
+          </span>
         </div>
       </div>
 
