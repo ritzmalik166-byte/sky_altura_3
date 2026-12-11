@@ -7,6 +7,7 @@ import HeroMedia from "@/components/HeroMedia";
 import { Arrow, Eyebrow } from "@/components/Icons";
 import Motion from "@/components/Motion";
 import Residences from "@/components/Residences";
+import { DayNav, PillarsNav, SigNav } from "@/components/SliderNav";
 
 const AMENITIES = ["Morning", "Morning", "Daytime", "Evening", "Weekend"];
 
@@ -162,10 +163,15 @@ export default function Page() {
                   Grouped By How Your Day Uses Them.
                 </h2>
               </div>
-              <p className="body" data-rise>
-                Every decision at ALTURA begins with an everyday question and ends with a benefit you
-                can verify.
-              </p>
+              <div className="pillars__side">
+                <p className="body" data-rise>
+                  Every decision at ALTURA begins with an everyday question and ends with a benefit
+                  you can verify.
+                </p>
+                <div data-rise>
+                  <PillarsNav />
+                </div>
+              </div>
             </div>
 
             <div className="pillars__track">
@@ -209,9 +215,12 @@ export default function Page() {
                   <p className="vs__text" data-rise>
                     {m.text}
                   </p>
-                  <span className="count" data-rise>
-                    [ {i + 1} / {MOMENTS.length} ]
-                  </span>
+                  <div className="vs__nav" data-rise>
+                    <span className="count">
+                      [ {i + 1} / {MOMENTS.length} ]
+                    </span>
+                    <DayNav index={i} total={MOMENTS.length} />
+                  </div>
                 </div>
               </div>
               <span className="tag tag--top">Dummy image</span>
@@ -311,9 +320,12 @@ export default function Page() {
                   <br />
                   The benefit: [Verified benefit]
                 </p>
-                <a href="#plan" className="btn btn--glass">
-                  <span>Explore the details</span>
-                </a>
+                <div className="sig__actions">
+                  <a href="#plan" className="btn btn--glass">
+                    <span>Explore the details</span>
+                  </a>
+                  <SigNav total={QUESTIONS.length} />
+                </div>
               </div>
 
               <div className="sig__card">

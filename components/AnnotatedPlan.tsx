@@ -104,6 +104,7 @@ export default function AnnotatedPlan() {
               aria-label={`Decision ${i + 1}`}
               onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setActive(i)}
             >
+              <circle r="34" fill="transparent" />
               <circle className="plan__ring" r="25" />
               <circle className="plan__pulse" r="16" />
               <circle className="plan__dot" r="16" />

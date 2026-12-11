@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import Lenis from "lenis";
+import { PILLARS_PINNED } from "./SliderNav";
 
 const HIDDEN = "inset(100% 0% 0% 0%)";
 const SHOWN = "inset(0% 0% 0% 0%)";
@@ -233,7 +234,7 @@ export default function Motion() {
           scrollTrigger: { trigger: track, start: "top 85%", once: true },
         });
         mm = gsap.matchMedia();
-        mm.add("(min-width: 901px)", () => {
+        mm.add(PILLARS_PINNED, () => {
           let travel = 0;
           const size = () => {
             travel = Math.max(0, track.scrollWidth - window.innerWidth);
