@@ -4,13 +4,13 @@ import { useEffect, useState } from "react";
 import { Arrow } from "./Icons";
 
 const LINKS = [
-  { href: "#thought", label: "The Project", img: "/dummy/hero-2.jpg" },
-  { href: "#about", label: "About SKYA", img: "/dummy/cat-1.jpg" },
-  { href: "#amenities", label: "Amenities", img: "/dummy/amen-1.jpg" },
-  { href: "#day", label: "A Day at ALTURA", img: "/dummy/day-1.jpg" },
-  { href: "#design", label: "Design Thinking", img: "/dummy/sig-1.jpg" },
-  { href: "#residences", label: "Residences", img: "/dummy/cat-2.jpg" },
-  { href: "#location", label: "Location", img: "/dummy/cta.jpg" },
+  { href: "#thought", label: "The Project", img: "/images/hero-2.jpg" },
+  { href: "#about", label: "About SKYA", img: "/images/cat-1.jpg" },
+  { href: "#amenities", label: "Amenities", img: "/images/amen-1.jpg" },
+  { href: "#day", label: "A Day at ALTURA", img: "/images/day-1.jpg" },
+  { href: "#design", label: "Design Thinking", img: "/images/sig-1.jpg" },
+  { href: "#residences", label: "Residences", img: "/images/cat-2.jpg" },
+  { href: "#location", label: "Location", img: "/images/cta.jpg" },
 ];
 
 type LenisLike = {

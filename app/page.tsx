@@ -94,7 +94,7 @@ export default function Page() {
         <section className="msg section--cream" id="thought">
           <div className="container msg__grid">
             <figure className="msg__img" data-clip>
-              <img src="/dummy/portrait-1.jpg" alt="" loading="lazy" data-parallax />
+              <img src="/images/portrait-1.jpg" alt="" loading="lazy" data-parallax />
               <span className="tag">Dummy image</span>
             </figure>
             <div className="msg__copy">
@@ -145,7 +145,7 @@ export default function Page() {
               </a>
             </div>
             <figure className="msg__img" data-clip>
-              <img src="/dummy/portrait-2.jpg" alt="" loading="lazy" data-parallax />
+              <img src="/images/portrait-2.jpg" alt="" loading="lazy" data-parallax />
               <span className="tag">Dummy image</span>
             </figure>
           </div>
@@ -179,7 +179,7 @@ export default function Page() {
                 <article className="pillar" key={i}>
                   <i className="pillar__line" aria-hidden="true" />
                   <div className="pillar__img">
-                    <img src={`/dummy/amen-${i + 1}.jpg`} alt="" loading="lazy" />
+                    <img src={`/images/amen-${i + 1}.jpg`} alt="" loading="lazy" />
                     <span className="tag">Dummy image</span>
                   </div>
                   <div className="pillar__foot">
@@ -203,7 +203,7 @@ export default function Page() {
         <section className="vs" id="day">
           {MOMENTS.map((m, i) => (
             <article className="vs__panel" key={m.time}>
-              <img src={`/dummy/day-${i + 1}.jpg`} alt="" loading="lazy" />
+              <img src={`/images/day-${i + 1}.jpg`} alt="" loading="lazy" />
               <span className="vs__shade" aria-hidden="true" />
               <div className="container vs__content">
                 <p className="label label--light">03 / A day at ALTURA</p>
@@ -244,7 +244,7 @@ export default function Page() {
         <section className="cats section--cream">
           <div className="container cats__grid">
             <a href="#design" className="cat" data-clip>
-              <img src="/dummy/cat-1.jpg" alt="" loading="lazy" data-parallax />
+              <img src="/images/cat-1.jpg" alt="" loading="lazy" data-parallax />
               <span className="cat__shade" aria-hidden="true" />
               <span className="cat__body">
                 <b>Design Thinking</b>
@@ -257,7 +257,7 @@ export default function Page() {
               </span>
             </a>
             <a href="#residences" className="cat cat--up" data-clip>
-              <img src="/dummy/cat-2.jpg" alt="" loading="lazy" data-parallax />
+              <img src="/images/cat-2.jpg" alt="" loading="lazy" data-parallax />
               <span className="cat__shade" aria-hidden="true" />
               <span className="cat__body">
                 <b>Residences</b>
@@ -299,7 +299,7 @@ export default function Page() {
           <div className="sig__pin">
             {QUESTIONS.map((c, i) => (
               <div className="sig__bg" key={c.n}>
-                <img src={`/dummy/sig-${i + 1}.jpg`} alt="" loading="lazy" />
+                <img src={`/images/sig-${i + 1}.jpg`} alt="" loading="lazy" />
               </div>
             ))}
             <span className="sig__shade" aria-hidden="true" />
@@ -344,7 +344,7 @@ export default function Page() {
                 <div className="sig__thumb">
                   {QUESTIONS.map((c, i) => (
                     <img
-                      src={`/dummy/sig-${i + 1}.jpg`}
+                      src={`/images/sig-${i + 1}.jpg`}
                       alt=""
                       loading="lazy"
                       className={i === 0 ? "is-active" : ""}
@@ -480,7 +480,7 @@ export default function Page() {
 
         {/* ───────── CTA banner: picture behind, solid box and form in front ───────── */}
         <section className="cta" id="enquire">
-          <img className="cta__bg" src="/dummy/cta.jpg" alt="" loading="lazy" data-parallax />
+          <img className="cta__bg" src="/images/cta.jpg" alt="" loading="lazy" data-parallax />
           <span className="cta__shade" aria-hidden="true" />
           <div className="container cta__grid">
             <div className="cta__box" data-clip>

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Arrow } from "./Icons";
 
-const SLIDES = ["/dummy/hero-1.jpg", "/dummy/hero-2.jpg", "/dummy/hero-3.jpg"];
+const SLIDES = ["/images/hero-1.jpg", "/images/hero-2.jpg", "/images/hero-3.jpg"];
 
 /* Full-bleed hero media with a player bar: pause / play, position and a progress line */
 export default function HeroMedia() {
