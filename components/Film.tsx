@@ -25,7 +25,7 @@ export default function Film() {
     <>
       <div className="film__stage" data-grow>
         <button className="film__media" onClick={() => setOpen(true)} aria-label="Play the film" data-follow>
-          <img src="/images/film.jpg" alt="" loading="lazy" />
+          <img src="/desktop-images/film.jpg" alt="" loading="lazy" />
           <span className="shade" aria-hidden="true" />
           <span className="tag">Dummy image · Poster frame from the corporate film</span>
           <Disc label="Play" />
@@ -39,10 +39,10 @@ export default function Film() {
           </button>
           <div className="modal__frame">
             {FILM_SRC ? (
-              <video src={FILM_SRC} poster="/images/film.jpg" controls autoPlay playsInline />
+              <video src={FILM_SRC} poster="/desktop-images/film.jpg" controls autoPlay playsInline />
             ) : (
               <>
-                <img src="/images/film.jpg" alt="" />
+                <img src="/desktop-images/film.jpg" alt="" />
                 <p className="modal__note">[Corporate film to be added once approved.]</p>
               </>
             )}
