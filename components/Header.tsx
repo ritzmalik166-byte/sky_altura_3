@@ -26,24 +26,19 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const [preview, setPreview] = useState(0);
 
-  // Hides on the way down, returns solid on the way up, transparent at the top
+  // Transparent at the top, sticks with a white background once scrolled
   useEffect(() => {
-    let last = window.scrollY;
-    const onScroll = () => {
-      const y = window.scrollY;
-      if (y <= 70) setState("top");
-      else if (Math.abs(y - last) > 4) setState(y < last ? "sticky" : "hidden");
-      last = Math.max(y, 0);
-    };
+    const onScroll = () => setState(window.scrollY <= 70 ? "top" : "sticky");
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
     document.documentElement.classList.toggle("menu-open", open);
-    if (!document.documentElement.classList.contains("is-ready")) return;
+    const ready = document.documentElement.classList.contains("is-ready");
     if (open) getLenis()?.stop();
-    else getLenis()?.start();
+    else if (ready) getLenis()?.start();
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
@@ -72,11 +67,8 @@ export default function Header() {
           </a>
 
           <div className="header__right" data-head>
-            <a href="#enquire" className="btn btn--gold header__cta">
-              <span>Enquire</span>
-              <Arrow />
-            </a>
             <button
+              type="button"
               className="menu-btn"
               aria-expanded={open}
               aria-controls="drawer"

@@ -16,6 +16,9 @@ export default function HeroMedia() {
     <>
       <div className="hero__media">
         {SLIDES.map((src, n) => (
+          <img key={`${src}-fill`} src={src} alt="" aria-hidden="true" className={`hero__fill ${n === i ? "is-active" : ""}`} />
+        ))}
+        {SLIDES.map((src, n) => (
           <img
             key={src}
             src={src}

@@ -19,9 +19,9 @@ const MOMENTS = [
 ];
 
 const QUESTIONS = [
-  { n: "01", when: "Morning", q: "How does your day begin?" },
-  { n: "02", when: "Together", q: "Where does the family gather?" },
-  { n: "03", when: "Evening", q: "Where do you go to unwind?" },
+  { n: "01", when: "Morning", q: "How does your day begin?", img: "/images/sig-1.jpg" },
+  { n: "02", when: "Together", q: "Where does the family gather?", img: "/images/sig-3.jpg" },
+  { n: "03", when: "Evening", q: "Where do you go to unwind?", img: "/images/sig-2.jpg" },
 ];
 
 const PRINCIPLES = [
@@ -299,7 +299,7 @@ export default function Page() {
           <div className="sig__pin">
             {QUESTIONS.map((c, i) => (
               <div className="sig__bg" key={c.n}>
-                <img src={`/desktop-images/sig-${i + 1}.jpg`} alt="" loading="lazy" />
+                <img src={c.img} alt="" loading="lazy" />
               </div>
             ))}
             <span className="sig__shade" aria-hidden="true" />
@@ -344,7 +344,7 @@ export default function Page() {
                 <div className="sig__thumb">
                   {QUESTIONS.map((c, i) => (
                     <img
-                      src={`/desktop-images/sig-${i + 1}.jpg`}
+                      src={c.img}
                       alt=""
                       loading="lazy"
                       className={i === 0 ? "is-active" : ""}
