@@ -62,8 +62,7 @@ export default function Header() {
       <header className={`header is-${state}`}>
         <div className="header__inner">
           <a href="#top" className="logo" aria-label="SKYA ALTURA, back to top">
-            <span className="logo__word">ALTURA</span>
-            <span className="logo__sub">BY SKYA · THOUGHTFULLY BUILT</span>
+            <span className="logo__mark" />
           </a>
 
           <div className="header__right" data-head>
@@ -74,7 +73,7 @@ export default function Header() {
               aria-controls="drawer"
               onClick={() => setOpen(true)}
             >
-              <span>Menu</span>
+              <span className="sr-only">Menu</span>
               <i aria-hidden="true" />
             </button>
           </div>

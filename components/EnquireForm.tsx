@@ -5,7 +5,7 @@ import { Arrow } from "./Icons";
 
 type Errors = Partial<Record<"name" | "mobile" | "consent", string>>;
 
-const CONFIGS = ["[Configuration 1]", "[Configuration 2]", "[Configuration 3]"];
+const CONFIGS = ["3 BHK", "4 BHK", "Yet to Decide"];
 
 /* Custom dropdown: a button + listbox with full keyboard support, backed by a hidden input */
 function Dropdown({ name, label, placeholder, options }: { name: string; label: string; placeholder: string; options: string[] }) {
@@ -109,7 +109,7 @@ export default function EnquireForm() {
     <form className="form" onSubmit={onSubmit} noValidate data-clip>
       <label className={`field ${errors.name ? "has-error" : ""}`}>
         <span>Full name</span>
-        <input name="name" type="text" placeholder="Your name" autoComplete="name" />
+        <input name="name" type="text" placeholder="Enter your name" autoComplete="name" />
         {errors.name && <em>{errors.name}</em>}
       </label>
 
@@ -122,7 +122,7 @@ export default function EnquireForm() {
             type="tel"
             inputMode="numeric"
             maxLength={10}
-            placeholder="10-digit mobile"
+            placeholder="10-digit mobile number"
             autoComplete="tel-national"
           />
         </span>
@@ -139,7 +139,7 @@ export default function EnquireForm() {
       <div className="field__pair">
         <label className="field">
           <span>Email (optional)</span>
-          <input name="email" type="email" placeholder="you@email.com" autoComplete="email" />
+          <input name="email" type="email" placeholder="Enter your email address" autoComplete="email" />
         </label>
         <label className="field">
           <span>Best time to call (optional)</span>
@@ -151,8 +151,8 @@ export default function EnquireForm() {
         <input type="checkbox" name="consent" />
         <span className="consent__box" aria-hidden="true" />
         <span>
-          I agree to be contacted by SKYA about SKYA ALTURA by call, SMS or WhatsApp. [Consent
-          wording to be reviewed under the DPDP Act.]
+          I agree to be contacted by SKYA regarding SKYA ALTURA by phone, SMS or WhatsApp, in
+          accordance with the Privacy Policy.
         </span>
       </label>
       {errors.consent && <em className="form__error">{errors.consent}</em>}

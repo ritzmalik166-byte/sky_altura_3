@@ -17,9 +17,9 @@ const body = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "SKYA ALTURA | A higher sense of home",
+  title: "SKYA ALTURA | The Extraordinary Is Everyday",
   description:
-    "SKYA ALTURA, a premium residential project by SKYA, shaped around one question: how do we want to live?",
+    "Discover SKYA ALTURA, a premium residential project by SKYA, envisioned around extraordinary everyday experiences. Explore exquisite 3 & 4 BHK residences.",
 };
 
 export const viewport: Viewport = {

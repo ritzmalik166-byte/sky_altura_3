@@ -4,9 +4,9 @@ import { useState } from "react";
 import { Arrow } from "./Icons";
 
 const DECISIONS = [
-  "[Decision 1, e.g. how light enters the living room]",
-  "[Decision 2, e.g. where the kitchen sits]",
-  "[Decision 3, e.g. privacy between bedrooms]",
+  "Living: Light and comfort in everyday living",
+  "Kitchen: A layout that supports everyday routines",
+  "Bedrooms: Personal space and privacy",
 ];
 
 const MARKERS = [
@@ -32,10 +32,9 @@ export default function AnnotatedPlan() {
           Annotated plan
         </p>
         <h3 className="plan__title">
-          Tap a marker to see why{" "}
-          <br />
-          it was drawn that way.
+          Every Space Has a Reason
         </h3>
+        <p className="plan__hint">Tap a marker to discover the thinking behind the layout.</p>
         <ol className="plan__list">
           {DECISIONS.map((d, i) => (
             <li key={d}>

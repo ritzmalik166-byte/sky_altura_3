@@ -3,14 +3,19 @@
 import { useState } from "react";
 import { Arrow } from "./Icons";
 
-const CONFIGS = [1, 2, 3].map((n) => ({
-  name: `[Configuration ${n}]`,
-  carpet: "[Carpet area] sq ft",
-  layout: "[e.g. 3 BHK + study]",
-  outdoor: "[Balcony or deck area]",
-  price: "[On request]",
-  line: "[One verified line on what makes this layout work for daily life.]",
-}));
+// Carpet area, outdoor space and price stay hidden until approved figures are supplied
+const CONFIGS = [
+  {
+    name: "3 BHK Residences",
+    layout: "3 BHK",
+    line: "A home for shared experiences and personal rituals, designed around the rhythms of family life.",
+  },
+  {
+    name: "4 BHK Residences",
+    layout: "4 BHK",
+    line: "A home imagined around different generations, individual interests and the pleasure of being together.",
+  },
+];
 
 export default function Residences() {
   const [i, setI] = useState(0);
@@ -21,7 +26,7 @@ export default function Residences() {
     <>
       <div className="res__head">
         <h2 className="h2" data-lines>
-          Homes Planned Around How You Live.
+          Everyday Living, Exceptionally Considered
         </h2>
         <div className="tabs" role="tablist" aria-label="Configurations" data-rise>
           {CONFIGS.map((cfg, n) => (
@@ -90,20 +95,8 @@ export default function Residences() {
           <h3 className="res__name">{c.name}</h3>
           <dl className="specs">
             <div>
-              <dt>Carpet area</dt>
-              <dd>{c.carpet}</dd>
-            </div>
-            <div>
               <dt>Layout</dt>
               <dd>{c.layout}</dd>
-            </div>
-            <div>
-              <dt>Outdoor space</dt>
-              <dd>{c.outdoor}</dd>
-            </div>
-            <div>
-              <dt>Price</dt>
-              <dd>{c.price}</dd>
             </div>
           </dl>
           <p className="res__line">{c.line}</p>

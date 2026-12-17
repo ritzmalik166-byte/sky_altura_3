@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Disc } from "./Icons";
+import ResponsiveImage from "./ResponsiveImage";
 
 // Drop the approved film into /public and set its path here, e.g. "/film.mp4".
 const FILM_SRC = "";
@@ -25,7 +26,7 @@ export default function Film() {
     <>
       <div className="film__stage" data-grow>
         <button className="film__media" onClick={() => setOpen(true)} aria-label="Play the film" data-follow>
-          <img src="/desktop-images/film.jpg" alt="" loading="lazy" />
+          <ResponsiveImage src="/desktop-images/film.jpg" alt="" loading="lazy" />
           <span className="shade" aria-hidden="true" />
           <span className="tag">Dummy image · Poster frame from the corporate film</span>
           <Disc label="Play" />

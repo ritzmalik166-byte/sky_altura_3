@@ -66,11 +66,9 @@ export default function Motion() {
         return;
       }
 
-      /* ───────── Loader: the ALTURA wordmark is written out, then travels to the header ───────── */
+      /* ───────── Loader: the logo is revealed, then travels to the header ───────── */
       const logo = one(".loader__logo")!;
-      const word = one(".logo__word", logo)!;
-      const letters = $(".logo__word span", logo);
-      const subChars = $(".logo__sub span", logo);
+      const mark = one(".logo__mark", logo)!;
       const flight = () => {
         const f = logo.getBoundingClientRect();
         const t = headLogo!.getBoundingClientRect();
@@ -81,17 +79,13 @@ export default function Motion() {
       gsap.set(".hero__media", { scale: 1.2 });
       gsap.set(".hero .mask__in", { yPercent: 110 });
       gsap.set("[data-hero]", { opacity: 0, y: 40, filter: "blur(8px)" });
-      gsap.set(letters, { yPercent: 115, opacity: 0, filter: "blur(6px)" });
-      gsap.set(subChars, { opacity: 0 });
+      gsap.set(mark, { opacity: 0, scale: 1.04 });
       gsap.set(logo, { visibility: "visible" });
 
       gsap
         .timeline({ delay: 0.25 })
-        // each letter rises into place, left to right, while the spacing settles to the logo's own tracking
-        .to(letters, { yPercent: 0, opacity: 1, filter: "blur(0px)", duration: 1.1, ease: "expo.out", stagger: 0.11 }, 0)
-        .fromTo(word, { letterSpacing: "0.42em" }, { letterSpacing: "0.24em", duration: 1.9, ease: "power3.out" }, 0)
-        // the gold line is then typed out beneath it
-        .to(subChars, { opacity: 1, duration: 0.3, ease: "none", stagger: 0.028 }, 1.15)
+        // the logo fades in cleanly as it settles
+        .to(mark, { opacity: 1, scale: 1, duration: 1.4, ease: "power2.out" }, 0)
         .addLabel("fly", "+=0.55")
         .to(logo, { x: () => flight().x, y: () => flight().y, scale: () => flight().s, duration: 0.95, ease: "power3.inOut" }, "fly")
         .to(".loader__bg", { opacity: 0, duration: 1.1, ease: "power1.out" }, "fly+=0.22")
@@ -296,7 +290,7 @@ export default function Motion() {
       /* ───────── Day slider: each picture settles as its panel arrives ───────── */
       $(".vs__panel").forEach((panel) => {
         gsap.fromTo(
-          $(":scope > img", panel),
+          $(":scope > .rimg > img", panel),
           { scale: 1.25 },
           { scale: 1, ease: "none", scrollTrigger: { trigger: panel, start: "top bottom", end: "top top", scrub: true } }
         );

@@ -8,50 +8,63 @@ import { Arrow, Eyebrow } from "@/components/Icons";
 import Motion from "@/components/Motion";
 import Residences from "@/components/Residences";
 import { DayNav, PillarsNav, SigNav } from "@/components/SliderNav";
+import ResponsiveImage from "@/components/ResponsiveImage";
 
-const AMENITIES = ["Morning", "Morning", "Daytime", "Evening", "Weekend"];
+const AMENITIES = [
+  { title: "Swimming Pool", text: "Just a morning swim. Feels like the Maldives." },
+  { title: "Tennis Court", text: "A Wimbledon kind of weekend, closer to home." },
+  { title: "Cycling Pathways", text: "A little Amsterdam in your everyday adventures." },
+  { title: "Reading Spaces", text: "An afternoon with a book and a touch of Paris." },
+  { title: "Meditation Spaces", text: "A moment of stillness, reminiscent of Rishikesh." },
+];
 
 const MOMENTS = [
-  { time: "6:30", ap: "am", text: "The day begins slowly, with time to sit and wake up." },
-  { time: "2:00", ap: "pm", text: "A quiet corner for when the day asks for focus." },
-  { time: "7:30", ap: "pm", text: "Evenings that gather people instead of scattering them." },
-  { time: "10:00", ap: "pm", text: "[Closing moment of the day, pending approval.]" },
+  { time: "6:30", ap: "am", title: "A Little Stillness", text: "Begin the day before the world rushes in." },
+  { time: "2:00", ap: "pm", title: "Somewhere Between the Pages", text: "An afternoon that takes you a world away." },
+  { time: "7:30", ap: "pm", title: "An Hour of Your Own", text: "Make time for the things that make you feel good." },
+  { time: "10:00", ap: "pm", title: "Together Is the Best Place to Be", text: "End the day with the people who make it special." },
 ];
 
 const QUESTIONS = [
-  { n: "01", when: "Morning", q: "How does your day begin?", img: "/images/sig-1.jpg" },
-  { n: "02", when: "Together", q: "Where does the family gather?", img: "/images/sig-3.jpg" },
-  { n: "03", when: "Evening", q: "Where do you go to unwind?", img: "/images/sig-2.jpg" },
+  {
+    n: "01", when: "Morning", q: "What if Every Morning Felt Like a Getaway?", img: "/images/sig-1.jpg",
+    decision: "Create spaces that connect daily living with the outdoors.",
+    benefit: "A more refreshing start to the day.",
+    caption: "Begin the day on your own terms.",
+  },
+  {
+    n: "02", when: "Together", q: "What if Togetherness Needed No Occasion?", img: "/images/sig-3.jpg",
+    decision: "Plan shared spaces around everyday family life.",
+    benefit: "More opportunities to spend time together.",
+    caption: "The moments that matter most often happen at home.",
+  },
+  {
+    n: "03", when: "Evening", q: "What if Unwinding Was Part of Your Everyday?", img: "/images/sig-2.jpg",
+    decision: "Integrate spaces for relaxation into the living experience.",
+    benefit: "A little retreat from the demands of the day.",
+    caption: "The pleasure of getting away without going away.",
+  },
 ];
 
 const PRINCIPLES = [
-  { title: "Market-Focused Intelligence", text: "We study every market before entering it, building for what's missing." },
-  { title: "Experience-Driven Design", text: "Not just for how it looks, but for how people live, work and connect." },
-  { title: "Sustainability & Responsibility", text: "We build responsibly for the people inside and the environment around them." },
-  { title: "Community & Service", text: "Our commitment to the people here doesn't end at handover. It begins there." },
+  { title: "Market-Focused Intelligence", text: "Understanding what people seek today and anticipating what they may need tomorrow." },
+  { title: "Experience-Driven Design", text: "Designing spaces around the way people live, unwind, connect and belong." },
+  { title: "Sustainability & Responsibility", text: "Approaching development with consideration for people, resources and the environment." },
+  { title: "Community & Service", text: "Looking beyond the residence to the relationships and experiences that make a community." },
 ];
 
-const TRAVEL = ["Work hubs", "Schools", "Hospitals", "Metro and expressway"];
+const TRAVEL = ["Work Hubs", "Schools", "Hospitals", "Metro and Expressway"];
 
 export default function Page() {
   return (
     <>
       <Motion />
 
-      {/* Loader: the ALTURA wordmark is written out letter by letter, then travels to the header */}
+      {/* Loader: the logo fades in, then travels to the header */}
       <div className="loader" aria-hidden="true">
         <div className="loader__bg" />
         <div className="loader__logo logo">
-          <span className="logo__word">
-            {"ALTURA".split("").map((c, i) => (
-              <span key={i}>{c}</span>
-            ))}
-          </span>
-          <span className="logo__sub">
-            {"BY SKYA · THOUGHTFULLY BUILT".split("").map((c, i) => (
-              <span key={i}>{c}</span>
-            ))}
-          </span>
+          <span className="logo__mark" />
         </div>
       </div>
 
@@ -70,31 +83,15 @@ export default function Page() {
       <main id="top">
         {/* ───────── Hero: full-bleed media with a player bar ───────── */}
         <section className="hero">
+          <h1 className="sr-only">SKYA ALTURA. The Extraordinary Is Everyday. Exquisite 3 &amp; 4 BHK Residences.</h1>
           <HeroMedia />
-          <div className="container hero__content">
-            <p className="label label--gold" data-hero>
-              A premium residential project<span className="hide-m"> by SKYA</span>
-            </p>
-            <h1 className="hero__title">
-              <span className="mask">
-                <span className="mask__in">A higher sense</span>
-              </span>
-              <span className="mask">
-                <span className="mask__in sand">of home.</span>
-              </span>
-            </h1>
-            <p className="hero__meta" data-hero>
-              <span>RERA No. [Pending approval]</span>
-              <span className="hide-m">Dummy image · Artist’s impression on live site</span>
-            </p>
-          </div>
         </section>
 
         {/* ───────── Message 1: picture left, words right ───────── */}
         <section className="msg section--cream" id="thought">
           <div className="container msg__grid">
             <figure className="msg__img" data-clip>
-              <img src="/desktop-images/portrait-1.jpg" alt="" loading="lazy" data-parallax />
+              <ResponsiveImage src="/desktop-images/portrait-1.jpg" alt="" loading="lazy" data-parallax />
               <span className="tag">Dummy image</span>
             </figure>
             <div className="msg__copy">
@@ -102,20 +99,20 @@ export default function Page() {
                 01 / The thought
               </p>
               <h2 className="h2" data-lines>
-                The Thought Behind Better Living.
+                The Extraordinary Has an Address
               </h2>
               <p className="body" data-rise>
-                SKYA ALTURA, a premium residential project by SKYA, shaped around one question: how
-                do we want to live?
+                SKYA ALTURA is a premium residential project inspired by the experiences we often
+                travel beyond our everyday lives to discover.
               </p>
               <p className="body" data-rise>
-                At SKYA, every plan starts with that question and with the people who will answer it
-                each day. ALTURA is what that thinking looks like once it becomes a home.
+                From thoughtfully considered residences to spaces for recreation, relaxation and
+                togetherness, ALTURA reimagines what an ordinary day at home could look like.
               </p>
               <i className="dash" data-line aria-hidden="true" />
               <p className="sign" data-rise>
                 SKYA ALTURA
-                <small>[ A premium residential project by SKYA ]</small>
+                <small>A premium residential project by SKYA</small>
               </p>
             </div>
           </div>
@@ -129,23 +126,23 @@ export default function Page() {
                 About SKYA
               </p>
               <h2 className="h2" data-lines>
-                Thoughtfully Built.
+                Thoughtfully Built
               </h2>
               <p className="body" data-rise>
-                [Founder note, pending approval. Two or three sentences on why SKYA builds the way it
-                does.]
+                At SKYA, we believe better living begins with understanding how people live. Our
+                approach brings together considered design, everyday functionality and a long-term
+                vision for the communities we create.
+              </p>
+              <p className="body" data-rise>
+                ALTURA is an expression of that philosophy.
               </p>
               <i className="rule" data-line aria-hidden="true" />
-              <p className="sign" data-rise>
-                [Founder name]
-                <small>[ [Title], SKYA ]</small>
-              </p>
               <a href="#principles" className="btn btn--glass" data-rise>
                 <span>Know SKYA</span>
               </a>
             </div>
             <figure className="msg__img" data-clip>
-              <img src="/desktop-images/portrait-2.jpg" alt="" loading="lazy" data-parallax />
+              <ResponsiveImage src="/desktop-images/portrait-2.jpg" alt="" loading="lazy" data-parallax />
               <span className="tag">Dummy image</span>
             </figure>
           </div>
@@ -157,16 +154,16 @@ export default function Page() {
             <div className="container pillars__head">
               <div>
                 <p className="label" data-rise>
-                  05 / Amenities
+                  02 / Amenities
                 </p>
                 <h2 className="h2" data-lines>
-                  Grouped By How Your Day Uses Them.
+                  The Best Days Aren’t Reserved for Holidays
                 </h2>
               </div>
               <div className="pillars__side">
                 <p className="body" data-rise>
-                  Every decision at ALTURA begins with an everyday question and ends with a benefit
-                  you can verify.
+                  From refreshing morning rituals to unhurried afternoons, discover experiences that
+                  make every day worth looking forward to.
                 </p>
                 <div data-rise>
                   <PillarsNav />
@@ -175,22 +172,22 @@ export default function Page() {
             </div>
 
             <div className="pillars__track">
-              {AMENITIES.map((when, i) => (
+              {AMENITIES.map((a, i) => (
                 <article className="pillar" key={i}>
                   <i className="pillar__line" aria-hidden="true" />
                   <div className="pillar__img">
-                    <img src={`/desktop-images/amen-${i + 1}.jpg`} alt="" loading="lazy" />
+                    <ResponsiveImage src={`/desktop-images/amen-${i + 1}.jpg`} alt="" loading="lazy" />
                     <span className="tag">Dummy image</span>
                   </div>
                   <div className="pillar__foot">
                     <header>
-                      <h3>[Verified amenity {i + 1}]</h3>
+                      <h3>{a.title}</h3>
                       <span className="count">
-                        [{i + 1}/{AMENITIES.length}]
+                        0{i + 1} / 0{AMENITIES.length}
                       </span>
                     </header>
                     <p>
-                      {when}. [One line on how it is used]
+                      {a.text}
                     </p>
                   </div>
                 </article>
@@ -203,12 +200,14 @@ export default function Page() {
         <section className="vs" id="day">
           {MOMENTS.map((m, i) => (
             <article className="vs__panel" key={m.time}>
-              <img src={`/desktop-images/day-${i + 1}.jpg`} alt="" loading="lazy" />
+              <ResponsiveImage src={`/desktop-images/day-${i + 1}.jpg`} alt="" loading="lazy" />
               <span className="vs__shade" aria-hidden="true" />
               <div className="container vs__content">
                 <p className="label label--light">03 / A day at ALTURA</p>
                 <h2 className="vs__title" data-lines>
-                  {m.time} <small>{m.ap}</small> · Everyday Life At ALTURA.
+                  <small>{m.time} {m.ap}</small>
+                  <span className="vs__dot"> · </span>
+                  {m.title}
                 </h2>
                 <i className="vs__rule" data-line aria-hidden="true" />
                 <div className="vs__row">
@@ -235,7 +234,7 @@ export default function Page() {
               The question
             </p>
             <p className="statement" data-words>
-              “Before a place becomes a home, it begins with a question. How do we want to live?”
+              “What if the experiences we travel the world for were simply part of the life we lived at home?”
             </p>
           </div>
         </section>
@@ -244,12 +243,12 @@ export default function Page() {
         <section className="cats section--cream">
           <div className="container cats__grid">
             <a href="#design" className="cat" data-clip>
-              <img src="/desktop-images/cat-1.jpg" alt="" loading="lazy" data-parallax />
+              <ResponsiveImage src="/desktop-images/cat-1.jpg" alt="" loading="lazy" data-parallax />
               <span className="cat__shade" aria-hidden="true" />
               <span className="cat__body">
                 <b>Design Thinking</b>
                 <span className="cat__row">
-                  <span>The thought behind the detail, one everyday question at a time.</span>
+                  <span>Discover the thinking behind extraordinary everyday experiences.</span>
                   <i>
                     <Arrow />
                   </i>
@@ -257,12 +256,12 @@ export default function Page() {
               </span>
             </a>
             <a href="#residences" className="cat cat--up" data-clip>
-              <img src="/desktop-images/cat-2.jpg" alt="" loading="lazy" data-parallax />
+              <ResponsiveImage src="/desktop-images/cat-2.jpg" alt="" loading="lazy" data-parallax />
               <span className="cat__shade" aria-hidden="true" />
               <span className="cat__body">
                 <b>Residences</b>
                 <span className="cat__row">
-                  <span>Homes planned around how you live.</span>
+                  <span>Homes considered around your moments, rituals and way of living.</span>
                   <i>
                     <Arrow />
                   </i>
@@ -276,10 +275,10 @@ export default function Page() {
         <section className="impact section--cream" id="principles">
           <div className="container">
             <p className="label" data-rise>
-              08 / About SKYA
+              04 / About SKYA
             </p>
             <h2 className="h2" data-lines>
-              A Higher Sense Of Home, Thoughtfully Built.
+              Extraordinary Living, Thoughtfully Built
             </h2>
             <ol className="impact__grid">
               {PRINCIPLES.map((p, i) => (
@@ -299,14 +298,14 @@ export default function Page() {
           <div className="sig__pin">
             {QUESTIONS.map((c, i) => (
               <div className="sig__bg" key={c.n}>
-                <img src={c.img} alt="" loading="lazy" />
+                <ResponsiveImage src={c.img} alt="" loading="lazy" />
               </div>
             ))}
             <span className="sig__shade" aria-hidden="true" />
 
             <div className="container sig__inner">
               <div className="sig__copy">
-                <p className="label label--light">02 / Design thinking</p>
+                <p className="label label--light">05 / Design thinking</p>
                 <div className="sig__stack">
                   {QUESTIONS.map((c, i) => (
                     <h2 className={`sig__title ${i === 0 ? "is-active" : ""}`} data-step={i} key={c.n}>
@@ -315,11 +314,15 @@ export default function Page() {
                   ))}
                 </div>
                 <i className="sig__rule" aria-hidden="true" />
-                <p className="sig__desc">
-                  The decision: [Verified design detail]
-                  <br />
-                  The benefit: [Verified benefit]
-                </p>
+                <div className="sig__stack">
+                  {QUESTIONS.map((c, i) => (
+                    <p className={`sig__desc ${i === 0 ? "is-active" : ""}`} data-step={i} key={c.n}>
+                      The decision: {c.decision}
+                      <br />
+                      The benefit: {c.benefit}
+                    </p>
+                  ))}
+                </div>
                 <div className="sig__actions">
                   <a href="#plan" className="btn btn--glass">
                     <span>Explore the details</span>
@@ -353,7 +356,13 @@ export default function Page() {
                     />
                   ))}
                 </div>
-                <p>The Thought Behind The Detail. Every decision begins with an everyday question.</p>
+                <div className="sig__stack">
+                  {QUESTIONS.map((c, i) => (
+                    <p className={i === 0 ? "is-active" : ""} data-step={i} key={c.n}>
+                      {c.caption}
+                    </p>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -368,7 +377,7 @@ export default function Page() {
 
         <section className="section section--cream res" id="residences">
           <div className="container">
-            <Eyebrow>04 / Residences</Eyebrow>
+            <Eyebrow>06 / Residences</Eyebrow>
             <Residences />
           </div>
         </section>
@@ -381,13 +390,13 @@ export default function Page() {
             </p>
             <div className="loc__grid">
               <div className="loc__copy">
-                <Eyebrow>06 / Location</Eyebrow>
+                <Eyebrow>07 / Location</Eyebrow>
                 <h2 className="h2" data-lines>
-                  Close To What Your Week Needs.
+                  Less Time Getting There, More Time Living
                 </h2>
                 <p className="body" data-rise>
-                  [Approved location line]. Travel times are measured and verified before they
-                  appear here.
+                  A well-connected address brings more than destinations closer. It gives you more
+                  time for the people, places and experiences that matter.
                 </p>
                 <ul className="travel">
                   {TRAVEL.map((t) => (
@@ -452,13 +461,13 @@ export default function Page() {
         {/* ───────── The film ───────── */}
         <section className="section section--deep film" id="film">
           <div className="container">
-            <Eyebrow tone="gold">07 / The film</Eyebrow>
+            <Eyebrow tone="gold">08 / The film</Eyebrow>
             <div className="film__head">
               <h2 className="h2" data-lines>
-                Before A Place Becomes A Home.
+                A World of Their Own
               </h2>
               <p className="label label--gold" data-rise>
-                75 seconds · Captions available
+                The SKYA ALTURA Film
               </p>
             </div>
           </div>
@@ -471,7 +480,7 @@ export default function Page() {
             <div className="faq__copy">
               <Eyebrow>09 / Clear answers</Eyebrow>
               <h2 className="h3 green" data-lines>
-                Questions Worth Asking Before Choosing Your Next Home.
+                Getting to Know Your Next Home
               </h2>
             </div>
             <Faq />
@@ -480,21 +489,21 @@ export default function Page() {
 
         {/* ───────── CTA banner: picture behind, solid box and form in front ───────── */}
         <section className="cta" id="enquire">
-          <img className="cta__bg" src="/desktop-images/cta.jpg" alt="" loading="lazy" data-parallax />
+          <ResponsiveImage className="cta__bg" src="/desktop-images/cta.jpg" alt="" loading="lazy" data-parallax />
           <span className="cta__shade" aria-hidden="true" />
           <div className="container cta__grid">
             <div className="cta__box" data-clip>
               <p className="label label--gold">10 / Enquire</p>
               <h2 className="h2">
-                Let’s talk about your <span className="sand">next home.</span>
+                Your Next Destination, <span className="sand">Your Home</span>
               </h2>
               <p className="body body--light">
-                Share a few details and someone from the SKYA team will call you at a time that suits
-                you.
+                Explore the possibilities of living at SKYA ALTURA. Share your details and our team
+                will connect with you at a convenient time.
               </p>
               <div className="cta__btns">
                 <a href="#enquire" className="btn btn--glass">
-                  <span>Call [Phone]</span>
+                  <span>Call Us</span>
                 </a>
                 <a href="#enquire" className="btn btn--glass">
                   <span>WhatsApp</span>
@@ -510,13 +519,12 @@ export default function Page() {
       <footer className="footer">
         <div className="container footer__grid">
           <div className="footer__brand" data-rise>
-            <a href="#top" className="logo logo--dark">
-              <span className="logo__word">ALTURA</span>
-              <span className="logo__sub">BY SKYA · THOUGHTFULLY BUILT</span>
+            <a href="#top" className="logo logo--dark" aria-label="SKYA ALTURA, back to top">
+              <span className="logo__mark" />
             </a>
             <p>
-              SKYA ALTURA, a premium residential project by SKYA, shaped around one question: how do
-              we want to live?
+              SKYA ALTURA is a premium residential project by SKYA, envisioned around the
+              extraordinary possibilities of everyday living.
             </p>
           </div>
           <i className="vline footer__vline" aria-hidden="true" />
@@ -538,14 +546,15 @@ export default function Page() {
               <p>[Authority website]</p>
             </div>
             <p className="footer__disc">
-              [Project disclaimer from Client Servicing.] All images are artist’s impressions or
-              conceptual and are shown for illustration only.
+              Images, illustrations and lifestyle visuals are artistic impressions or conceptual
+              representations and are for illustrative purposes only. Refer to approved project
+              documents for actual specifications and details.
             </p>
             <div className="footer__base">
               <p>© 2026 SKYA. All rights reserved.</p>
               <p>
-                <a href="#top">Privacy policy</a>
-                <a href="#top">Cookie settings</a>
+                <a href="#top">Privacy Policy</a>
+                <a href="#top">Cookie Settings</a>
               </p>
             </div>
           </div>
