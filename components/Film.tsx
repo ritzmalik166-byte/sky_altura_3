@@ -28,7 +28,7 @@ export default function Film() {
         <button className="film__media" onClick={() => setOpen(true)} aria-label="Play the film" data-follow>
           <ResponsiveImage src="/desktop-images/film.jpg" alt="" loading="lazy" />
           <span className="shade" aria-hidden="true" />
-          <span className="tag">Dummy image · Poster frame from the corporate film</span>
+          <span className="tag">Artistic Image · Poster frame from the corporate film</span>
           <Disc label="Play" />
         </button>
       </div>

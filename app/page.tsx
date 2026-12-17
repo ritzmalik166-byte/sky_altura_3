@@ -92,7 +92,7 @@ export default function Page() {
           <div className="container msg__grid">
             <figure className="msg__img" data-clip>
               <ResponsiveImage src="/desktop-images/portrait-1.jpg" alt="" loading="lazy" data-parallax />
-              <span className="tag">Dummy image</span>
+              <span className="tag">Artistic Image</span>
             </figure>
             <div className="msg__copy">
               <p className="label" data-rise>
@@ -143,7 +143,7 @@ export default function Page() {
             </div>
             <figure className="msg__img" data-clip>
               <ResponsiveImage src="/desktop-images/portrait-2.jpg" alt="" loading="lazy" data-parallax />
-              <span className="tag">Dummy image</span>
+              <span className="tag">Artistic Image</span>
             </figure>
           </div>
         </section>
@@ -177,7 +177,7 @@ export default function Page() {
                   <i className="pillar__line" aria-hidden="true" />
                   <div className="pillar__img">
                     <ResponsiveImage src={`/desktop-images/amen-${i + 1}.jpg`} alt="" loading="lazy" />
-                    <span className="tag">Dummy image</span>
+                    <span className="tag">Artistic Image</span>
                   </div>
                   <div className="pillar__foot">
                     <header>
@@ -222,7 +222,7 @@ export default function Page() {
                   </div>
                 </div>
               </div>
-              <span className="tag tag--top">Dummy image</span>
+              <span className="tag tag--top">Artistic Image</span>
             </article>
           ))}
         </section>
