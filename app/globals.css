@@ -262,7 +262,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .logo { display: inline-flex; flex-direction: column; gap: 0.25em; font-size: 1rem; color: var(--paper); }
 .logo__word { font-family: var(--display); font-weight: 500; font-size: 1.625em; line-height: 1.2; letter-spacing: 0.24em; white-space: nowrap; }
 .logo__sub { font-family: var(--display); font-weight: 500; font-size: 0.625em; line-height: 1.2; letter-spacing: 0.23em; color: var(--gold); white-space: nowrap; }
-.logo__mark { display: block; width: 8em; aspect-ratio: 5908 / 2333; background-color: currentColor; -webkit-mask: url("/Logo/skya-altura.png") center / contain no-repeat; mask: url("/Logo/skya-altura.png") center / contain no-repeat; }
+.logo__mark { display: block; width: 8em; aspect-ratio: 5908 / 2333; background-color: currentColor; -webkit-mask: url("/Logo/skya-altura-white.png") center / contain no-repeat; mask: url("/Logo/skya-altura-white.png") center / contain no-repeat; }
 .logo--lg { font-size: 1.1875rem; }
 
 /* ───────────────────────── Header + drawer ───────────────────────── */
@@ -978,3 +978,21 @@ dd { margin-top: 0.25rem; font-size: 0.9375rem; color: var(--ink); }
   .vs__title small { display: block; margin-bottom: 0.5rem; font-size: 0.8125rem; }
   .vs__dot { display: none; }
 }
+
+/* Header and loader logo: the white logo, as supplied, over the hero.
+   Once the header turns white it switches to brand green (white would disappear there). */
+.header .logo__mark,
+.loader__logo .logo__mark { background-color: #ffffff; }
+.header.is-sticky .logo__mark { background-color: var(--green); }
+
+/* Keep the header legible over light banners: a soft dark band at the top of the hero,
+   plus a gentle shadow on the logo and menu button while the header sits over the hero */
+.hero__shade::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: clamp(9rem, 24vh, 14rem);
+  background: linear-gradient(to bottom, rgba(9, 20, 15, 0.62) 0%, rgba(9, 20, 15, 0.32) 50%, rgba(9, 20, 15, 0) 100%);
+}
+.header.is-top .logo { filter: drop-shadow(0 1px 2px rgba(9, 20, 15, 0.55)) drop-shadow(0 0 12px rgba(9, 20, 15, 0.35)); }
+.header.is-top .menu-btn { box-shadow: 0 2px 10px rgba(9, 20, 15, 0.3); }
