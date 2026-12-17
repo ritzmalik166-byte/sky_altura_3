@@ -10,11 +10,10 @@ type Fit = "cover" | "contain";
 type Slide = { src: string; mobile: Fit | false; tablet: Fit | false };
 
 const SLIDES: Slide[] = [
-  // Final crops supplied. The tablet file is square, matching the square hero on upright tablets.
+  // Final phone and tablet banners supplied. Tablet files are square, matching the square hero on upright tablets.
   { src: "/desktop-images/hero-1.jpg", mobile: "cover", tablet: "cover" },
-  // No phone or tablet crop yet
-  { src: "/desktop-images/hero-2.jpg", mobile: false, tablet: false },
-  // Placeholder centre crops
+  // Tablet banner supplied; no phone banner yet, so phones show the desktop banner whole
+  { src: "/desktop-images/hero-2.jpg", mobile: "cover", tablet: "cover" },
   { src: "/desktop-images/hero-3.jpg", mobile: "cover", tablet: "cover" },
 ];
 
