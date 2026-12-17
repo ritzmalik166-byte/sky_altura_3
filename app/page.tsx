@@ -95,9 +95,9 @@ export default function Page() {
               <span className="tag">Artistic Image</span>
             </figure>
             <div className="msg__copy">
-              <p className="label" data-rise>
+              {/* <p className="label" data-rise>
                 01 / The thought
-              </p>
+              </p> */}
               <h2 className="h2" data-lines>
                 The Extraordinary Has an Address
               </h2>
@@ -153,9 +153,9 @@ export default function Page() {
           <div className="pillars__pin">
             <div className="container pillars__head">
               <div>
-                <p className="label" data-rise>
+                {/* <p className="label" data-rise>
                   02 / Amenities
-                </p>
+                </p> */}
                 <h2 className="h2" data-lines>
                   The Best Days Aren’t Reserved for Holidays
                 </h2>
@@ -203,7 +203,7 @@ export default function Page() {
               <ResponsiveImage src={`/desktop-images/day-${i + 1}.jpg`} alt="" loading="lazy" />
               <span className="vs__shade" aria-hidden="true" />
               <div className="container vs__content">
-                <p className="label label--light">03 / A day at ALTURA</p>
+                <p className="label label--light">A day at ALTURA</p>
                 <h2 className="vs__title" data-lines>
                   <small>{m.time} {m.ap}</small>
                   <span className="vs__dot"> · </span>
@@ -274,9 +274,9 @@ export default function Page() {
         {/* ───────── Four columns with drawn dividers ───────── */}
         <section className="impact section--cream" id="principles">
           <div className="container">
-            <p className="label" data-rise>
+            {/* <p className="label" data-rise>
               04 / About SKYA
-            </p>
+            </p> */}
             <h2 className="h2" data-lines>
               Extraordinary Living, Thoughtfully Built
             </h2>
@@ -305,7 +305,7 @@ export default function Page() {
 
             <div className="container sig__inner">
               <div className="sig__copy">
-                <p className="label label--light">05 / Design thinking</p>
+                {/* <p className="label label--light">05 / Design thinking</p> */}
                 <div className="sig__stack">
                   {QUESTIONS.map((c, i) => (
                     <h2 className={`sig__title ${i === 0 ? "is-active" : ""}`} data-step={i} key={c.n}>
@@ -377,7 +377,7 @@ export default function Page() {
 
         <section className="section section--cream res" id="residences">
           <div className="container">
-            <Eyebrow>06 / Residences</Eyebrow>
+            {/* <Eyebrow>06 / Residences</Eyebrow> */}
             <Residences />
           </div>
         </section>
@@ -390,7 +390,7 @@ export default function Page() {
             </p>
             <div className="loc__grid">
               <div className="loc__copy">
-                <Eyebrow>07 / Location</Eyebrow>
+        
                 <h2 className="h2" data-lines>
                   Less Time Getting There, More Time Living
                 </h2>
@@ -461,7 +461,7 @@ export default function Page() {
         {/* ───────── The film ───────── */}
         <section className="section section--deep film" id="film">
           <div className="container">
-            <Eyebrow tone="gold">08 / The film</Eyebrow>
+            {/* <Eyebrow tone="gold">08 / The film</Eyebrow> */}
             <div className="film__head">
               <h2 className="h2" data-lines>
                 A World of Their Own

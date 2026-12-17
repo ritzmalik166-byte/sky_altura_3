@@ -3,7 +3,23 @@
 import { useEffect, useState } from "react";
 import ResponsiveImage from "./ResponsiveImage";
 
-const SLIDES = ["/desktop-images/hero-1.jpg", "/desktop-images/hero-2.jpg", "/desktop-images/hero-3.jpg"];
+/* Each banner says which phone / tablet crops exist and how they sit on screen.
+   "cover" fills the screen; "contain" shows the whole banner on the blurred backdrop, so its wording is never cut.
+   Phones and tablets fall back to the desktop banner, shown whole, until their own crop is added. */
+type Fit = "cover" | "contain";
+type Slide = { src: string; mobile: Fit | false; tablet: Fit | false };
+
+const SLIDES: Slide[] = [
+  // Final crops supplied. The tablet file is square, matching the square hero on upright tablets.
+  { src: "/desktop-images/hero-1.jpg", mobile: "cover", tablet: "cover" },
+  // No phone or tablet crop yet
+  { src: "/desktop-images/hero-2.jpg", mobile: false, tablet: false },
+  // Placeholder centre crops
+  { src: "/desktop-images/hero-3.jpg", mobile: "cover", tablet: "cover" },
+];
+
+// Phones and tablets with no crop of their own show the desktop banner whole
+const fitClass = (s: Slide) => `fit-m-${s.mobile || "contain"} fit-t-${s.tablet || "contain"}`;
 const INTERVAL = 6000;
 
 /* Full-bleed hero banners that cross-fade on their own, starting once the loader has finished */
@@ -35,15 +51,25 @@ export default function HeroMedia() {
   return (
     <>
       <div className="hero__media">
-        {SLIDES.map((src, n) => (
-          <ResponsiveImage key={`${src}-fill`} src={src} alt="" aria-hidden="true" className={`hero__fill ${n === i ? "is-active" : ""}`} />
-        ))}
-        {SLIDES.map((src, n) => (
+        {SLIDES.map((s, n) => (
           <ResponsiveImage
-            key={src}
-            src={src}
+            key={`${s.src}-fill`}
+            src={s.src}
+            mobile={!!s.mobile}
+            tablet={!!s.tablet}
             alt=""
-            className={n === i ? "is-active" : ""}
+            aria-hidden="true"
+            className={`hero__fill ${n === i ? "is-active" : ""}`}
+          />
+        ))}
+        {SLIDES.map((s, n) => (
+          <ResponsiveImage
+            key={s.src}
+            src={s.src}
+            mobile={!!s.mobile}
+            tablet={!!s.tablet}
+            alt=""
+            className={`${fitClass(s)} ${n === i ? "is-active" : ""}`}
             fetchPriority={n === 0 ? "high" : "auto"}
           />
         ))}

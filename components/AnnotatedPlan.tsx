@@ -27,10 +27,10 @@ export default function AnnotatedPlan() {
   return (
     <div className="plan" data-clip>
       <div className="plan__copy">
-        <p className="eyebrow eyebrow--gold">
+        {/* <p className="eyebrow eyebrow--gold">
           <span className="eyebrow__line" aria-hidden="true" />
           Annotated plan
-        </p>
+        </p> */}
         <h3 className="plan__title">
           Every Space Has a Reason
         </h3>
